@@ -1350,7 +1350,7 @@ fn render_page(src: &str, out: &str, md: &str) -> String {
                 format!("https://www.incredible.rs/{}", site_path.trim_start_matches('/'))
             };
             format!(
-                "        <meta property=\"og:image\" content=\"{}\" />\\n",
+                "        <meta property=\"og:image\" content=\"{}\" />\n",
                 esc_attr(&absolute)
             )
         })
