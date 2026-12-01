@@ -3,12 +3,6 @@
     all(target_os = "macos", feature = "macos-native"),
     all(target_os = "windows", feature = "windows-native"),
 )))]
-mod state;
-#[cfg(not(any(
-    target_arch = "wasm32",
-    all(target_os = "macos", feature = "macos-native"),
-    all(target_os = "windows", feature = "windows-native"),
-)))]
 mod ui;
 
 #[cfg(not(any(

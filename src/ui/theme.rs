@@ -9,13 +9,13 @@ pub fn build_theme() {
         s.hovered.pointer.set(Some(PointerShape::Text));
     });
 
-    theme_rule::<Style>("Markdown::MarkdownHeading1", |s| {
+    theme_rule::<Style>("Markdown::Heading1", |s| {
         s.base.decor.color.set(Some(Color::from(12)));
     });
-    theme_rule::<Style>("Markdown::MarkdownHeading2", |s| {
+    theme_rule::<Style>("Markdown::Heading2", |s| {
         s.base.decor.color.set(Some(Color::from(13)));
     });
-    theme_rule::<Style>("Markdown::MarkdownHeading3", |s| {
+    theme_rule::<Style>("Markdown::Heading3", |s| {
         s.base.decor.color.set(Some(Color::from(14)));
     });
 
@@ -24,10 +24,16 @@ pub fn build_theme() {
         s.hovered.decor.color.set(Some(Color::from(11)));
     });
 
-    theme_rule::<Style>("MarkdownParagraph::MarkdownRelativeLink", |s| {
-        s.base.decor.underline.set(Some(UnderlineKind::Single));
-        s.hovered.decor.color.set(Some(Color::from(10)));
-        s.hovered.pointer.set(Some(PointerShape::Pointer));
+    theme_rule::<Style>("MarkdownParagraph::FootnoteLink", |s| {
+        s.base.decor.faint.set(Some(true));
+        s.hovered.decor.faint.set(Some(false));
+        s.hovered.decor.color.set(Some(Color::from(12)));
+    });
+
+    theme_rule::<Style>("MarkdownParagraph::FootnoteBackLink", |s| {
+        s.base.decor.faint.set(Some(true));
+        s.hovered.decor.faint.set(Some(false));
+        s.hovered.decor.color.set(Some(Color::from(12)));
     });
 
     theme_rule::<Style>("ScrollArea::VerticalScrollbar", |s| {
@@ -58,6 +64,11 @@ pub fn build_theme() {
 
     theme_rule::<HorizontalLineStyle>("MarkdownRule::HorizontalLine", |s| {
         s.base.kind.set(Some(HorizontalLineKind::Dotted));
+    });
+
+    theme_rule::<Style>("UrlBar", |s| {
+        s.base.decor.faint.set(Some(true));
+        s.base.decor.color.set(Some(Color::from(7)));
     });
 
     transform_rule("GradientLabel", |flattened, progress| {

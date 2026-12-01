@@ -5,8 +5,6 @@ mod platform;
 #[cfg(all(target_os = "windows", feature = "windows-native"))]
 mod runtime;
 #[cfg(all(target_os = "windows", feature = "windows-native"))]
-mod state;
-#[cfg(all(target_os = "windows", feature = "windows-native"))]
 mod ui;
 
 #[cfg(all(target_os = "windows", feature = "windows-native"))]

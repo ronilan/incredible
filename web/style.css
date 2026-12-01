@@ -610,6 +610,18 @@ body.static {
   color: #080808;
 }
 
+/* Footnote citation and back-links: faint by default, light blue on hover. */
+.static-doc a.fnref,
+.static-doc a.fn-back {
+  color: #585858;
+  text-decoration: none;
+}
+
+.static-doc a.fnref:hover,
+.static-doc a.fn-back:hover {
+  color: #00afff;
+}
+
 .static-doc a.ext:active {
   background-color: #FFD75F;
   color: #080808;

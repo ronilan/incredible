@@ -1,4 +1,5 @@
-use crate::{platform, state, ui::app};
+use crate::platform;
+use crate::ui::{app, state};
 
 pub fn run() -> incredible::tui::DeferredValue<state::State> {
     platform::init();

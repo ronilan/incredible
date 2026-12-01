@@ -2,6 +2,15 @@
 
 # Recent Posts
 
+## You Have Two Users
+*November 30, 2026*
+
+Since, like forever, it was obvious that the intended user of a software library and/or a framework is a software engineer.
+
+[Continue Reading ...](./blog/you-have-two-users.md)
+
+---
+
 ## Listen to ~~your users~~ the Redditors
 *September 29, 2026*
 

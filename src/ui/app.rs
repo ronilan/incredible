@@ -1,8 +1,8 @@
 use incredible::*;
 use incredible_elements::App;
 
-use crate::state::State;
-use crate::ui::{loader, markdown, scroll_window, theme};
+use crate::ui::state::State;
+use crate::ui::{loader, scroll_window, theme, url_bar};
 
 pub(crate) fn build() -> App<State> {
     let app = App::default();
@@ -17,15 +17,20 @@ pub(crate) fn build() -> App<State> {
         el.draw();
     });
 
+    app.on_mouse(|el, _state, event| {
+        if event.mouse == Mouse::Move {
+            url_bar::update_url_bar(el);
+            el.draw();
+        }
+    });
+
     let scroll_window = scroll_window::build_scroll_window();
-
-    let markdown = markdown::build_markdown();
     let loader = loader::build_loader();
+    let url_bar = url_bar::build_url_bar();
 
-    scroll_window.add(loader);
-    scroll_window.add(markdown);
-
+    app.add(loader);
     app.add(scroll_window);
+    app.add(url_bar);
 
     theme::build_theme();
 

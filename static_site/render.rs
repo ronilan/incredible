@@ -31,6 +31,7 @@ const PAGES: &[(&str, &str)] = &[
     ),
     ("blog/hello-world.md", "blog/hello-world.html"),
     ("blog/tui-games-in-80x24.md", "blog/tui-games-in-80x24.html"),
+    ("blog/you-have-two-users.md", "blog/you-have-two-users.html"),
     ("showcase/index.md", "showcase/index.html"),
     ("markdowns/index.md", "markdowns/index.html"),
     ("markdowns/AI_POLICY.md", "markdowns/AI_POLICY.html"),
@@ -124,12 +125,11 @@ fn parent_dir(src: &str) -> &str {
 
 /// "../" prefix needed from an output page to reach the site root.
 fn root_prefix(out: &str) -> String {
-    "../".repeat(
-        parent_dir(out)
-            .is_empty()
-            .then_some(0)
-            .unwrap_or(parent_dir(out).split('/').count()),
-    )
+    "../".repeat(if parent_dir(out).is_empty() {
+        0
+    } else {
+        parent_dir(out).split('/').count()
+    })
 }
 
 /// Join a repo-relative dir and a link path, resolving "." segments.
@@ -424,9 +424,9 @@ fn classify_word(lang: &str, w: &str, after: &str) -> (u8, bool) {
                 return (11, false);
             }
             let kws: &[&str] = if lang == "bash" {
-                &BASH_KEYWORDS
+                BASH_KEYWORDS
             } else {
-                &POWERSHELL_KEYWORDS
+                POWERSHELL_KEYWORDS
             };
             if kws.contains(&w) {
                 return (13, false);
@@ -519,6 +519,13 @@ fn parse_paren(c: &[char], open: usize) -> Option<(String, usize)> {
     } else {
         None
     }
+}
+
+fn rest_starts_with(c: &[char], at: usize, needle: &str) -> bool {
+    needle
+        .chars()
+        .enumerate()
+        .all(|(k, ch)| c.get(at + k) == Some(&ch))
 }
 
 fn find_strong_end(c: &[char], from: usize) -> Option<usize> {
@@ -720,24 +727,95 @@ fn render_inline(input: &str, doc: &Doc) -> String {
                     i += 1;
                 }
             },
-            '[' => match parse_bracket(&c, i) {
-                Some((inner, next)) if next < c.len() && c[next] == '(' => {
-                    match parse_paren(&c, next) {
-                        Some((url, after)) => {
-                            out.push_str(&render_link(&inner, &url, doc));
-                            i = after;
+            '[' => {
+                // Footnote reference [^label]
+                if i + 1 < c.len() && c[i + 1] == '^' {
+                    let mut k = i + 2;
+                    let mut label = String::new();
+                    while k < c.len() && c[k] != ']' {
+                        label.push(c[k]);
+                        k += 1;
+                    }
+                    if k < c.len()
+                        && !label.is_empty()
+                        && label
+                            .chars()
+                            .all(|ch| ch.is_alphanumeric() || ch == '-' || ch == '_')
+                    {
+                        out.push_str(&format!(
+                            "<a class=\"rel fnref\" id=\"fnref-{}\" href=\"#fn-{}\">{}</a>",
+                            esc_attr(&label),
+                            esc_attr(&label),
+                            esc_text(&format!("[^{}]", label))
+                        ));
+                        i = k + 1;
+                    } else {
+                        match parse_bracket(&c, i) {
+                            Some((inner, next)) if next < c.len() && c[next] == '(' => {
+                                match parse_paren(&c, next) {
+                                    Some((url, after)) => {
+                                        out.push_str(&render_link(&inner, &url, doc));
+                                        i = after;
+                                    }
+                                    None => {
+                                        out.push('[');
+                                        i += 1;
+                                    }
+                                }
+                            }
+                            _ => {
+                                out.push('[');
+                                i += 1;
+                            }
                         }
-                        None => {
+                    }
+                } else {
+                    match parse_bracket(&c, i) {
+                        Some((inner, next)) if next < c.len() && c[next] == '(' => {
+                            match parse_paren(&c, next) {
+                                Some((url, after)) => {
+                                    out.push_str(&render_link(&inner, &url, doc));
+                                    i = after;
+                                }
+                                None => {
+                                    out.push('[');
+                                    i += 1;
+                                }
+                            }
+                        }
+                        _ => {
                             out.push('[');
                             i += 1;
                         }
                     }
                 }
-                _ => {
-                    out.push('[');
-                    i += 1;
+            }
+            'h' if rest_starts_with(&c, i, "http://") || rest_starts_with(&c, i, "https://") => {
+                // Bare URL autolink, mirroring pulldown-cmark. Consume up to the
+                // next whitespace / delimiter, then trim trailing punctuation.
+                let mut end = i;
+                while end < c.len()
+                    && !c[end].is_whitespace()
+                    && !matches!(c[end], '<' | '>' | '"' | '\'' | '`' | '[' | ']' | '(' | ')')
+                {
+                    end += 1;
                 }
-            },
+                let mut stop = end;
+                while stop > i && matches!(c[stop - 1], '.' | ',' | ';' | ':' | '!' | '?') {
+                    stop -= 1;
+                }
+                let url: String = c[i..stop].iter().collect();
+                out.push_str(&format!(
+                    "<a class=\"ext\" target=\"_blank\" rel=\"noopener\" href=\"{}\">{}</a>",
+                    esc_attr(&url),
+                    esc_text(&url)
+                ));
+                // Re-emit any trimmed trailing punctuation as text.
+                for &ch in &c[stop..end] {
+                    out.push(ch);
+                }
+                i = end;
+            }
             '&' => {
                 out.push_str("&amp;");
                 i += 1;
@@ -954,6 +1032,52 @@ impl<'a> Blocks<'a> {
 }
 
 fn render_blocks(src: &str, doc: Doc) -> String {
+    // First pass: collect footnote definitions [^label]: content
+    // Also track the order of footnote references in the document.
+    let mut footnotes: std::collections::HashMap<String, String> = std::collections::HashMap::new();
+    let mut footnote_order: Vec<String> = Vec::new();
+    let mut seen_labels: std::collections::HashSet<String> = std::collections::HashSet::new();
+    for line in src.lines() {
+        let trimmed = line.trim();
+        if let Some(rest) = trimmed.strip_prefix("[^") {
+            if let Some(idx) = rest.find("]:") {
+                let label = &rest[..idx];
+                if !label.is_empty()
+                    && label
+                        .chars()
+                        .all(|ch| ch.is_alphanumeric() || ch == '-' || ch == '_')
+                {
+                    let content = rest[idx + 2..].trim().to_string();
+                    footnotes.insert(label.to_string(), content);
+                }
+            }
+        }
+        // Track reference order from inline [^label]
+        let chars: Vec<char> = line.chars().collect();
+        let mut i = 0;
+        while i < chars.len() {
+            if chars[i] == '[' && i + 1 < chars.len() && chars[i + 1] == '^' {
+                let mut k = i + 2;
+                let mut label = String::new();
+                while k < chars.len() && chars[k] != ']' {
+                    label.push(chars[k]);
+                    k += 1;
+                }
+                if k < chars.len()
+                    && !label.is_empty()
+                    && label
+                        .chars()
+                        .all(|ch| ch.is_alphanumeric() || ch == '-' || ch == '_')
+                {
+                    if seen_labels.insert(label.clone()) {
+                        footnote_order.push(label);
+                    }
+                }
+            }
+            i += 1;
+        }
+    }
+
     let mut b = Blocks {
         doc,
         html: Vec::new(),
@@ -971,6 +1095,13 @@ fn render_blocks(src: &str, doc: Doc) -> String {
     for raw_line in src.lines() {
         let trimmed = raw_line.trim();
         let indented = raw_line.starts_with(' ') || raw_line.starts_with('\t');
+
+        // Skip footnote definitions [^label]: content
+        if let Some(rest) = trimmed.strip_prefix("[^") {
+            if rest.find("]:").is_some() {
+                continue;
+            }
+        }
 
         // Inside a fenced code block.
         if b.code_lang.is_some() {
@@ -1082,12 +1213,9 @@ fn render_blocks(src: &str, doc: Doc) -> String {
 
         // Indented continuation inside a list item: new forced row.
         if indented && b.list_current.is_some() {
-            match b.list_current.as_mut() {
-                Some(cur) => {
-                    cur.push('\n');
-                    cur.push_str(trimmed);
-                }
-                None => {}
+            if let Some(cur) = b.list_current.as_mut() {
+                cur.push('\n');
+                cur.push_str(trimmed);
             }
             continue;
         }
@@ -1102,6 +1230,24 @@ fn render_blocks(src: &str, doc: Doc) -> String {
     b.flush_para();
     b.flush_quote();
     b.close_list();
+
+    // Render footnotes section at the bottom in reference order.
+    if !footnotes.is_empty() {
+        b.html.push(rule_html());
+        for label in footnote_order {
+            if let Some(content) = footnotes.get(&label) {
+                let doc = Doc {
+                    doc_dir: b.doc.doc_dir,
+                    out_path: b.doc.out_path,
+                };
+                let rendered = render_inline(content, &doc);
+                b.html.push(format!(
+                    "<p id=\"fn-{label}\">{rendered} <a class=\"rel fn-back\" href=\"#fnref-{label}\">[↩]</a></p>"
+                ));
+            }
+        }
+    }
+
     b.html.join("\n")
 }
 

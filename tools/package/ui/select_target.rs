@@ -15,6 +15,7 @@ pub fn build_select_target() -> Select<State> {
         .height(7)
         .label("Platform")
         .focused(true)
+        .allow_unselect(false)
         .add_item("All Targets", "all")
         .add_item("Terminal", "terminal")
         .add_item("Web", "wasm")
@@ -39,6 +40,9 @@ pub fn build_select_target() -> Select<State> {
                 } else {
                     state.selected_target = None;
                 }
+            }
+            if event.key == Key::Enter {
+                state.should_execute = true;
             }
         })
         .on_mouse(|el, state, event| {

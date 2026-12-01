@@ -2,7 +2,7 @@ use incredible::*;
 use incredible_elements_text_fonts::{BlockCharsStr, BlockKind, BlockSize};
 use incredible_helpers_effects::*;
 
-use crate::state::State;
+use crate::ui::state::State;
 
 pub fn build_logo(width: usize) -> BlockCharsStr<State> {
     let logo: BlockCharsStr<State> = BlockCharsStr::default();

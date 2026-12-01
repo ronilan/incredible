@@ -111,10 +111,7 @@ fn replace_attr(html: &str, attr: &str, value: &str) -> String {
 /// package metadata injected.
 pub fn write_wasm_shell() -> io::Result<()> {
     let meta = cargo::html_metadata();
-    let index_from = match fs::read_to_string(Path::new("web").join("wasm.html")) {
-        Ok(s) => s,
-        Err(e) => return Err(e),
-    };
+    let index_from = fs::read_to_string(Path::new("web").join("wasm.html"))?;
     let injected = inject_html(&index_from, &meta);
     write_file(&docs_dir().join("wasm.html"), &injected)?;
     Ok(())

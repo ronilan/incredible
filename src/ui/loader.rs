@@ -1,6 +1,6 @@
 use incredible_elements_extra::{MarkdownLoader, is_supported_image_extension};
 
-use crate::state::State;
+use crate::ui::state::State;
 
 // Dispatches an embedded file to the right store based on extension:
 // images go to the ImageCache via register_image, everything else is UTF-8
@@ -63,6 +63,7 @@ pub fn build_loader() -> MarkdownLoader<State> {
         "./blog/listen-to-the-redditors.md",
         "./blog/hello-world.md",
         "./blog/tui-games-in-80x24.md",
+        "./blog/you-have-two-users.md",
         "./blog/listen-to-the-redditors.md",
         "./blog/images/tui-games-in-80x24.png",
         // Repo docs
