@@ -4,7 +4,7 @@ use incredible_elements::{
 };
 use incredible_helpers_effects::*;
 
-pub fn build_theme() {
+pub fn apply_theme() {
     theme_rule::<Style>("Markdown", |s| {
         s.hovered.pointer.set(Some(PointerShape::Text));
     });

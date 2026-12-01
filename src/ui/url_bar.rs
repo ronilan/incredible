@@ -5,17 +5,18 @@ use incredible_elements_extra::MarkdownRelativeLink;
 use crate::ui::state::State;
 
 pub fn build_url_bar() -> Label<State> {
-    let url_bar: Label<State> = Label::default();
+    let url_bar = Label::default();
+
     url_bar
-        .handle("url_bar")
+        .x(0)
+        .y(Platform::rows().saturating_sub(1) as isize)
         .style_handle("UrlBar")
         .focused(false)
-        .x(0)
-        .y(Platform::rows().saturating_sub(1) as isize);
+        .handle("url_bar");
 
     url_bar.on_window(|el, _state, event| {
         if event.window == Window::Resize {
-            el.y(Platform::rows().saturating_sub(1) as isize);
+            el.y(event.rows.saturating_sub(1) as isize);
         }
         el.draw();
     });

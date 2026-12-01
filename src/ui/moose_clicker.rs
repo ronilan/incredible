@@ -5,9 +5,10 @@ use crate::ui::state::State;
 
 pub fn build_moose_clicker() -> Text<State> {
     let moose_clicker: Text<State> = Text::default();
+
+    moose_clicker.handle("moose_clicker").text("🫎: 0");
+
     moose_clicker
-        .handle("moose_clicker")
-        .text("🫎: 0")
         .on_mouse(|_el, state, event| {
             if event.mouse == Mouse::Click {
                 state.clicks += 1;

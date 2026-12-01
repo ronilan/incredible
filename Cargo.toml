@@ -18,7 +18,8 @@ icon_source = "web/favicon.svg"
 [workspace]
 
 [lib]
-crate-type = ["cdylib"]
+name = "incredible_website"
+crate-type = ["cdylib", "rlib"]
 
 [[bin]]
 name = "incredible"

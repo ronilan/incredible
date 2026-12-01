@@ -1,4 +1,4 @@
-import init, { main } from "./pkg/incredible.js";
+import init, { main } from "./pkg/incredible_website.js";
 
 /**
  * Dynamically adjusts the mobile viewport meta tag scale factor to force

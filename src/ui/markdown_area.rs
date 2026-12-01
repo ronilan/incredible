@@ -4,17 +4,17 @@ use incredible_elements_extra::MarkdownArea;
 
 use crate::ui::state::State;
 
-pub fn build_scroll_window() -> MarkdownArea<State> {
+pub fn build_markdown_area() -> MarkdownArea<State> {
     let cols = Platform::columns();
     let (width, height) = layout::scroll_window_size(cols, Platform::rows());
-    let scroll_window: MarkdownArea<State> = MarkdownArea::new();
+    let scroll_window = MarkdownArea::default();
     scroll_window
         .conf_scrollbars_unframed()
-        .conf_centered_content(80);
-    scroll_window
+        .conf_centered_content(80)
         .copy_combination(Some(KeyCombination::new(Key::Char('c'), &[KeyMod::Ctrl])))
-        .select_all_combination(Some(KeyCombination::new(Key::Char('e'), &[KeyMod::Ctrl])));
-    scroll_window.width(width).height(height);
+        .select_all_combination(Some(KeyCombination::new(Key::Char('e'), &[KeyMod::Ctrl])))
+        .width(width)
+        .height(height);
 
     let wrap_at = cols.saturating_sub(4).min(80);
     scroll_window.add_embed(moose_clicker::build_moose_clicker());
@@ -22,8 +22,8 @@ pub fn build_scroll_window() -> MarkdownArea<State> {
 
     scroll_window.on_window(|el, state, event| {
         if event.window == Window::Resize {
-            let cols = Platform::columns();
-            let (width, height) = layout::scroll_window_size(cols, Platform::rows());
+            let cols = event.columns;
+            let (width, height) = layout::scroll_window_size(cols, event.rows);
             el.width(width).height(height);
             let big = cols >= 80;
             if big != state.logo_big {
