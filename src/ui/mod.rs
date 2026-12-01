@@ -1,5 +1,4 @@
 pub mod app;
-pub mod layout;
 pub mod loader;
 pub mod logo;
 pub mod markdown_area;

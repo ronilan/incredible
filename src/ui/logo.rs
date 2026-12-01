@@ -6,12 +6,12 @@ use crate::ui::state::State;
 
 pub fn build_logo(width: usize) -> BlockCharsStr<State> {
     let logo: BlockCharsStr<State> = BlockCharsStr::default();
-    let size = if width >= 80 {
+    let size = if width >= 79 {
         BlockSize::Big
     } else {
         BlockSize::Small
     };
-    let kind = if width >= 80 {
+    let kind = if width >= 79 {
         BlockKind::Shadow
     } else {
         BlockKind::Plain

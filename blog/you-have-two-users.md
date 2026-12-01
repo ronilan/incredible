@@ -10,6 +10,8 @@ That was how I thought about things when I started working on my little TUI proj
 
 You have two users.[^1]
 
+![You Have Two Users](images/you-have-two-users.png)
+
 ## Agent & Engineer
 
 Regardless of where you stand on the AI-generated code debate, the probability that any framework, be it [React](https://react.dev/), [Ratatui](https://ratatui.rs/), or [Django](https://www.djangoproject.com/), is used to build apps by a human who does not use a coding agent is decreasing rapidly and will approach zero soon, if it has not reached that point yet.

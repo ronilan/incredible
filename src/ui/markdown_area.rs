@@ -1,39 +1,63 @@
-use crate::ui::{layout, logo, moose_clicker};
+use crate::ui::{logo, moose_clicker};
 use incredible::*;
-use incredible_elements_extra::MarkdownArea;
+use incredible_elements::ScrollArea;
+use incredible_elements_extra::{Markdown, MarkdownArea};
+use incredible_elements_text_fonts::{BlockCharsStr, BlockSize};
 
 use crate::ui::state::State;
 
 pub fn build_markdown_area() -> MarkdownArea<State> {
-    let cols = Platform::columns();
-    let (width, height) = layout::scroll_window_size(cols, Platform::rows());
-    let scroll_window = MarkdownArea::default();
-    scroll_window
+    let markdown_area = MarkdownArea::default();
+    markdown_area
         .conf_scrollbars_unframed()
-        .conf_centered_content(80)
+        .conf_centered_content(79)
         .copy_combination(Some(KeyCombination::new(Key::Char('c'), &[KeyMod::Ctrl])))
-        .select_all_combination(Some(KeyCombination::new(Key::Char('e'), &[KeyMod::Ctrl])))
-        .width(width)
-        .height(height);
+        .select_all_combination(Some(KeyCombination::new(Key::Char('e'), &[KeyMod::Ctrl])));
 
-    let wrap_at = cols.saturating_sub(4).min(80);
-    scroll_window.add_embed(moose_clicker::build_moose_clicker());
-    scroll_window.add_embed(logo::build_logo(wrap_at));
+    let wrap_at = Platform::columns()
+        .saturating_sub(1)
+        .saturating_sub(4)
+        .min(79);
+    markdown_area.add_embed(moose_clicker::build_moose_clicker());
+    markdown_area.add_embed(logo::build_logo(wrap_at));
 
-    scroll_window.on_window(|el, state, event| {
+    markdown_area.on_window(|el, _state, event| {
         if event.window == Window::Resize {
-            let cols = event.columns;
-            let (width, height) = layout::scroll_window_size(cols, event.rows);
-            el.width(width).height(height);
-            let big = cols >= 80;
-            if big != state.logo_big {
-                state.logo_big = big;
-                let wrap_at = cols.saturating_sub(4).min(80);
-                el.remove_embed("logo").add_embed(logo::build_logo(wrap_at));
+            // Keep right side gap that match the scroll bar for readability on mobile.
+            let width = event.columns.saturating_sub(1);
+            el.x(1).width(width).height(event.rows);
+            let wrap_at = width.min(79);
+
+            // Responsive logo
+            let desired_big = wrap_at >= 79;
+            let mut current: Option<BlockSize> = None;
+            if let Some(scroller) = el.elements.cot::<ScrollArea<State>>().into_iter().next() {
+                if let Some(md) = scroller
+                    .elements
+                    .cot::<Markdown<State>>()
+                    .into_iter()
+                    .next()
+                {
+                    for child in md.elements.cot::<BlockCharsStr<State>>() {
+                        if child.get_handle() == "logo" {
+                            current = Some(child.get_size());
+                            break;
+                        }
+                    }
+                }
+            }
+
+            let needs_update = match current {
+                Some(size) => (size == BlockSize::Big) != desired_big,
+                None => true,
+            };
+            if needs_update {
+                el.remove_embed("logo");
+                el.add_embed(logo::build_logo(wrap_at));
             }
         }
         el.draw();
     });
 
-    scroll_window
+    markdown_area
 }
