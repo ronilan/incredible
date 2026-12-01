@@ -1320,10 +1320,41 @@ fn render_page(src: &str, out: &str, md: &str) -> String {
     let title = esc_text(&page_title(md, out));
     let prefix = root_prefix(out);
     let version = cargo::package_version();
-    let social_image = first_image_url(md).map(|u| format!(
-        "        <meta property=\"og:image\" content=\"{prefix}{}\" />\\n",
-        esc_attr(&u)
-    )).unwrap_or_default();
+    let social_image = first_image_url(md)
+        .map(|u| {
+            let site_path = if is_external(&u) {
+                u.clone()
+            } else {
+                // Resolve to a repo/site-relative path (mirrors resolve_local
+                // candidate selection) so the og:image can be an absolute URL.
+                let (path, _) = match u.find('#') {
+                    Some(i) => (&u[..i], &u[i..]),
+                    None => (u.as_str(), ""),
+                };
+                let mut found: Option<String> = None;
+                for candidate in [
+                    join_link(doc.doc_dir, path),
+                    join_link("", path),
+                    join_link("web", path),
+                ] {
+                    if Path::new(&candidate).exists() {
+                        found = Some(candidate.strip_prefix("web/").unwrap_or(&candidate).to_string());
+                        break;
+                    }
+                }
+                found.unwrap_or(u)
+            };
+            let absolute = if site_path.starts_with("http://") || site_path.starts_with("https://") {
+                site_path
+            } else {
+                format!("https://www.incredible.rs/{}", site_path.trim_start_matches('/'))
+            };
+            format!(
+                "        <meta property=\"og:image\" content=\"{}\" />\\n",
+                esc_attr(&absolute)
+            )
+        })
+        .unwrap_or_default();
 
     format!(
         "<!DOCTYPE html>\n\
