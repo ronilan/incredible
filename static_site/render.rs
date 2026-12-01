@@ -1276,6 +1276,35 @@ fn page_title(md: &str, fallback: &str) -> String {
     fallback.to_string()
 }
 
+fn first_image_url(md: &str) -> Option<String> {
+    // First `![alt](url)` image reference in document order.
+    let bytes = md.as_bytes();
+    let mut i = 0;
+    while i + 1 < bytes.len() {
+        if bytes[i] == b'!' && bytes[i + 1] == b'[' {
+            // find closing bracket
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j] != b']' {
+                j += 1;
+            }
+            if j < bytes.len() && j + 1 < bytes.len() && bytes[j + 1] == b'(' {
+                let mut k = j + 2;
+                while k < bytes.len() && bytes[k] != b')' {
+                    k += 1;
+                }
+                if k < bytes.len() {
+                    let url = String::from_utf8_lossy(&bytes[j + 2..k]).trim().to_string();
+                    if !url.is_empty() {
+                        return Some(url);
+                    }
+                }
+            }
+        }
+        i += 1;
+    }
+    None
+}
+
 fn render_page(src: &str, out: &str, md: &str) -> String {
     let doc = Doc {
         doc_dir: parent_dir(src),
@@ -1291,6 +1320,10 @@ fn render_page(src: &str, out: &str, md: &str) -> String {
     let title = esc_text(&page_title(md, out));
     let prefix = root_prefix(out);
     let version = cargo::package_version();
+    let social_image = first_image_url(md).map(|u| format!(
+        "        <meta property=\"og:image\" content=\"{prefix}{}\" />\\n",
+        esc_attr(&u)
+    )).unwrap_or_default();
 
     format!(
         "<!DOCTYPE html>\n\
@@ -1301,6 +1334,7 @@ fn render_page(src: &str, out: &str, md: &str) -> String {
         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\
         <title>{title}</title>\n\
         <meta name=\"version\" content=\"{version}\" />\n\
+        {social_image}\
         <link rel=\"icon\" type=\"image/svg+xml\" href=\"{prefix}favicon.svg\" />\n\
         <link rel=\"stylesheet\" href=\"{prefix}style.css\" />\n\
         </head>\n\
