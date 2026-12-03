@@ -598,7 +598,7 @@ dependencies = [
  "byteorder-lite",
  "color_quant",
  "gif 0.14.2",
- "image-webp 0.2.4",
+ "image-webp 0.2.5",
  "moxcms",
  "num-traits",
  "png 0.18.1",
@@ -618,9 +618,9 @@ dependencies = [
 
 [[package]]
 name = "image-webp"
-version = "0.2.4"
+version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3"
+checksum = "7c8d2831f3eb9706eeac62164959a288f12c047a3c53b353c6c00d5d60eb5c7f"
 dependencies = [
  "byteorder-lite",
  "quick-error",
@@ -657,7 +657,7 @@ dependencies = [
 [[package]]
 name = "incredible"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "unicode-segmentation",
@@ -667,7 +667,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_browser"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "wasm-bindgen",
@@ -678,7 +678,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "incredible_window_macos",
@@ -687,7 +687,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_terminal"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "libc",
@@ -696,7 +696,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "incredible_window_windows",
@@ -705,7 +705,7 @@ dependencies = [
 [[package]]
 name = "incredible_dev_tools"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "wasm-bindgen",
  "web-sys",
@@ -714,7 +714,7 @@ dependencies = [
 [[package]]
 name = "incredible_elements"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "incredible_clipboard_browser",
@@ -748,7 +748,7 @@ dependencies = [
 [[package]]
 name = "incredible_elements_extra"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "image",
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
@@ -784,7 +784,7 @@ dependencies = [
 [[package]]
 name = "incredible_elements_text_fonts"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "incredible_helpers_effects",
@@ -794,7 +794,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_browser"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "js-sys",
@@ -805,7 +805,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "futures-core",
@@ -818,7 +818,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_terminal"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
@@ -827,7 +827,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "futures-core",
@@ -838,7 +838,7 @@ dependencies = [
 [[package]]
 name = "incredible_helpers_effects"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "incredible_helpers_layout",
@@ -847,7 +847,7 @@ dependencies = [
 [[package]]
 name = "incredible_helpers_layout"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
 ]
@@ -855,7 +855,7 @@ dependencies = [
 [[package]]
 name = "incredible_helpers_styling"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
 ]
@@ -863,7 +863,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_browser"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "wasm-bindgen",
@@ -873,7 +873,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
@@ -886,7 +886,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_terminal_nix"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
@@ -896,7 +896,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_terminal_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
@@ -906,7 +906,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "futures",
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
@@ -917,7 +917,7 @@ dependencies = [
 [[package]]
 name = "incredible_macros_decl"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible_macros_proc",
 ]
@@ -925,7 +925,7 @@ dependencies = [
 [[package]]
 name = "incredible_macros_proc"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -935,7 +935,7 @@ dependencies = [
 [[package]]
 name = "incredible_output_html"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "console_error_panic_hook",
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
@@ -948,7 +948,7 @@ dependencies = [
 [[package]]
 name = "incredible_output_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "incredible_window_macos",
@@ -960,7 +960,7 @@ dependencies = [
 [[package]]
 name = "incredible_output_terminal"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "libc",
@@ -973,7 +973,7 @@ dependencies = [
 [[package]]
 name = "incredible_output_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "incredible_window_windows",
@@ -983,7 +983,7 @@ dependencies = [
 [[package]]
 name = "incredible_window_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "core-foundation",
  "core-graphics",
@@ -1001,7 +1001,7 @@ dependencies = [
 [[package]]
 name = "incredible_window_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#253ad8bfcb687f3564be43e8276e9008e2919888"
+source = "git+https://github.com/ronilan/incredible-alpha#11f87cfd2b067092db54dc08c35cf96bcc790e86"
 dependencies = [
  "incredible 0.1.0 (git+https://github.com/ronilan/incredible-alpha)",
  "windows",
@@ -1342,9 +1342,9 @@ checksum = "5be167a7af36ee22fe3115051bc51f6e6c7054c9348e28deb4f49bd6f705a315"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.18"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "png"
@@ -1495,9 +1495,9 @@ checksum = "6c20b6793b5c2fa6553b250154b78d6d0db37e72700ae35fad9387a46f487c97"
 
 [[package]]
 name = "rustls"
-version = "0.23.46"
+version = "0.23.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
+checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
 dependencies = [
  "log",
  "once_cell",
