@@ -1,0 +1,9 @@
+{
+    "headless": {
+        "name": "kilo"
+    },
+    "ai": true,
+    "layout-mode": "responsive",
+    "side-by-side": true,
+    "layout-theme": "unframed"
+}
