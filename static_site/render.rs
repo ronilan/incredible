@@ -1371,9 +1371,46 @@ fn render_page(src: &str, out: &str, md: &str) -> String {
         </head>\n\
         <body class=\"static\">\n\
         <div id=\"terminal\" class=\"static\">\n\
+        <script>\n\
+        // Restore the saved theme class on #terminal before paint so there is\n\
+        // no flash of the wrong palette. Mirrors web/wasm.html.\n\
+        (function(){{var saved=localStorage.getItem('terminal-theme');document.currentScript.parentElement.className='static'+(saved?' '+saved:'');}})();\n\
+        </script>\n\
         <main class=\"static-doc\">\n\
         {body}\n\
         </main>\n\
+        <!-- Theme picker: same button and themes as the WASM app. -->\n\
+        <button id=\"theme-btn\" title=\"Choose theme\" aria-label=\"Choose theme\">\n\
+        <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n\
+          <circle cx=\"8\" cy=\"8\" r=\"2.5\"/>\n\
+          <path d=\"M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15\"/>\n\
+          <path d=\"M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06\"/>\n\
+        </button>\n\
+        <div id=\"theme-menu\" role=\"menu\">\n\
+        <button class=\"theme-option active\" data-theme=\"\" role=\"menuitem\">Basic Dark</button>\n\
+        <button class=\"theme-option\" data-theme=\"basic-light\" role=\"menuitem\">Basic Light</button>\n\
+        <button class=\"theme-option\" data-theme=\"solarized-dark\" role=\"menuitem\">Solarized Dark</button>\n\
+        <button class=\"theme-option\" data-theme=\"solarized-light\" role=\"menuitem\">Solarized Light</button>\n\
+        <button class=\"theme-option\" data-theme=\"catppuccin-frappe\" role=\"menuitem\">Catppuccin Frappe</button>\n\
+        <button class=\"theme-option\" data-theme=\"catppuccin-latte\" role=\"menuitem\">Catppuccin Latte</button>\n\
+        <button class=\"theme-option\" data-theme=\"gruvbox-dark\" role=\"menuitem\">Gruvbox Dark</button>\n\
+        <button class=\"theme-option\" data-theme=\"gruvbox-light\" role=\"menuitem\">Gruvbox Light</button>\n\
+        <button class=\"theme-option\" data-theme=\"nord\" role=\"menuitem\">Nord</button>\n\
+        <button class=\"theme-option\" data-theme=\"dracula\" role=\"menuitem\">Dracula</button>\n\
+        </div>\n\
+        <script>\n\
+        var btn = document.getElementById('theme-btn');\n\
+        var menu = document.getElementById('theme-menu');\n\
+        var terminal = document.getElementById('terminal');\n\
+        var options = menu.querySelectorAll('.theme-option');\n\
+        var STORAGE_KEY = 'terminal-theme';\n\
+        function applyTheme(name) {{ terminal.className = name ? 'static ' + name : 'static'; options.forEach(function(opt) {{ opt.classList.toggle('active', opt.dataset.theme === name); }}); localStorage.setItem(STORAGE_KEY, name); }}\n\
+        btn.addEventListener('pointerup', function(e) {{ e.stopPropagation(); menu.classList.toggle('open'); }});\n\
+        options.forEach(function(opt) {{ opt.addEventListener('pointerup', function() {{ applyTheme(opt.dataset.theme); menu.classList.remove('open'); }}); }});\n\
+        document.addEventListener('pointerup', function() {{ menu.classList.remove('open'); }});\n\
+        menu.addEventListener('pointerup', function(e) {{ e.stopPropagation(); }});\n\
+        var saved = localStorage.getItem(STORAGE_KEY) || ''; if (saved) applyTheme(saved);\n\
+        </script>\n\
         </div>\n\
         </body>\n\
         </html>\n"

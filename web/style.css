@@ -512,7 +512,7 @@ body {
 }
 
 /* ========================================
-   STATIC SITE (zero-JS clone)
+   STATIC SITE clone
    Scoped to body.static / .static-doc — the WASM shell above is unaffected.
    Mirrors the TUI theme rules in src/ui/theme.rs using the Basic Dark
    palette: H1 ansi-12, H2 ansi-13, H3 ansi-14, external links dotted
@@ -737,3 +737,124 @@ body.static {
 .static-doc ol > li::before {
   content: counter(static-ol) ". ";
 }
+
+/* ========================================
+   STATIC SITE THEMES
+   Mirror the WASM palettes (web/wasm.html) for the elements the static
+   doc actually colors: fg/bg on #terminal, h1/h2/h3 (ansi 12/13/14),
+   external/relative link hover (ansi 11/10), footnote refs (ansi 8/12).
+   Basic Dark is the baseline (the existing .static-doc rules), so it has
+   no overrides here. Selected via #terminal's theme class, set by the
+   inline theme script and persisted to localStorage.
+   ======================================== */
+
+#terminal.static.basic-light,
+#terminal.static.solarized-dark,
+#terminal.static.solarized-light,
+#terminal.static.catppuccin-frappe,
+#terminal.static.catppuccin-latte,
+#terminal.static.gruvbox-dark,
+#terminal.static.gruvbox-light,
+#terminal.static.nord,
+#terminal.static.dracula {
+  /* background handled per-theme below; color inherited by .static-doc */
+}
+
+#terminal.static.basic-light          { color: #080808; background-color: #EEEEEE; }
+#terminal.static.basic-light .static-doc h1 { color: #005faf; }
+#terminal.static.basic-light .static-doc h2 { color: #af5faf; }
+#terminal.static.basic-light .static-doc h3 { color: #00afaf; }
+#terminal.static.basic-light .static-doc a.ext:hover  { color: #ffaf00; }
+#terminal.static.basic-light .static-doc a.rel:hover  { color: #5faf5f; }
+#terminal.static.basic-light .static-doc a.fnref,
+#terminal.static.basic-light .static-doc a.fn-back    { color: #a8a8a8; }
+#terminal.static.basic-light .static-doc a.fnref:hover,
+#terminal.static.basic-light .static-doc a.fn-back:hover { color: #005faf; }
+
+#terminal.static.solarized-dark          { color: #839496; background-color: #002b36; }
+#terminal.static.solarized-dark .static-doc h1 { color: #839496; }
+#terminal.static.solarized-dark .static-doc h2 { color: #6c71c4; }
+#terminal.static.solarized-dark .static-doc h3 { color: #93a1a1; }
+#terminal.static.solarized-dark .static-doc a.ext:hover  { color: #657b83; }
+#terminal.static.solarized-dark .static-doc a.rel:hover  { color: #586e75; }
+#terminal.static.solarized-dark .static-doc a.fnref,
+#terminal.static.solarized-dark .static-doc a.fn-back    { color: #002b36; }
+#terminal.static.solarized-dark .static-doc a.fnref:hover,
+#terminal.static.solarized-dark .static-doc a.fn-back:hover { color: #839496; }
+
+#terminal.static.solarized-light          { color: #657b83; background-color: #fdf6e3; }
+#terminal.static.solarized-light .static-doc h1 { color: #839496; }
+#terminal.static.solarized-light .static-doc h2 { color: #6c71c4; }
+#terminal.static.solarized-light .static-doc h3 { color: #93a1a1; }
+#terminal.static.solarized-light .static-doc a.ext:hover  { color: #657b83; }
+#terminal.static.solarized-light .static-doc a.rel:hover  { color: #586e75; }
+#terminal.static.solarized-light .static-doc a.fnref,
+#terminal.static.solarized-light .static-doc a.fn-back    { color: #fdf6e3; }
+#terminal.static.solarized-light .static-doc a.fnref:hover,
+#terminal.static.solarized-light .static-doc a.fn-back:hover { color: #839496; }
+
+#terminal.static.catppuccin-frappe          { color: #c6d0f5; background-color: #303446; }
+#terminal.static.catppuccin-frappe .static-doc h1 { color: #8caaee; }
+#terminal.static.catppuccin-frappe .static-doc h2 { color: #f4b8e4; }
+#terminal.static.catppuccin-frappe .static-doc h3 { color: #81c8be; }
+#terminal.static.catppuccin-frappe .static-doc a.ext:hover  { color: #e5c890; }
+#terminal.static.catppuccin-frappe .static-doc a.rel:hover  { color: #a6d189; }
+#terminal.static.catppuccin-frappe .static-doc a.fnref,
+#terminal.static.catppuccin-frappe .static-doc a.fn-back    { color: #626880; }
+#terminal.static.catppuccin-frappe .static-doc a.fnref:hover,
+#terminal.static.catppuccin-frappe .static-doc a.fn-back:hover { color: #8caaee; }
+
+#terminal.static.catppuccin-latte          { color: #4c4f69; background-color: #eff1f5; }
+#terminal.static.catppuccin-latte .static-doc h1 { color: #1e66f5; }
+#terminal.static.catppuccin-latte .static-doc h2 { color: #ea76cb; }
+#terminal.static.catppuccin-latte .static-doc h3 { color: #179299; }
+#terminal.static.catppuccin-latte .static-doc a.ext:hover  { color: #df8e1d; }
+#terminal.static.catppuccin-latte .static-doc a.rel:hover  { color: #40a02b; }
+#terminal.static.catppuccin-latte .static-doc a.fnref,
+#terminal.static.catppuccin-latte .static-doc a.fn-back    { color: #6c6f85; }
+#terminal.static.catppuccin-latte .static-doc a.fnref:hover,
+#terminal.static.catppuccin-latte .static-doc a.fn-back:hover { color: #1e66f5; }
+
+#terminal.static.gruvbox-dark          { color: #ebdbb2; background-color: #282828; }
+#terminal.static.gruvbox-dark .static-doc h1 { color: #458588; }
+#terminal.static.gruvbox-dark .static-doc h2 { color: #b16286; }
+#terminal.static.gruvbox-dark .static-doc h3 { color: #689d6a; }
+#terminal.static.gruvbox-dark .static-doc a.ext:hover  { color: #fabd2f; }
+#terminal.static.gruvbox-dark .static-doc a.rel:hover  { color: #b8bb26; }
+#terminal.static.gruvbox-dark .static-doc a.fnref,
+#terminal.static.gruvbox-dark .static-doc a.fn-back    { color: #928374; }
+#terminal.static.gruvbox-dark .static-doc a.fnref:hover,
+#terminal.static.gruvbox-dark .static-doc a.fn-back:hover { color: #458588; }
+
+#terminal.static.gruvbox-light          { color: #3c3836; background-color: #fbf1c7; }
+#terminal.static.gruvbox-light .static-doc h1 { color: #458588; }
+#terminal.static.gruvbox-light .static-doc h2 { color: #b16286; }
+#terminal.static.gruvbox-light .static-doc h3 { color: #689d6a; }
+#terminal.static.gruvbox-light .static-doc a.ext:hover  { color: #b57614; }
+#terminal.static.gruvbox-light .static-doc a.rel:hover  { color: #79740e; }
+#terminal.static.gruvbox-light .static-doc a.fnref,
+#terminal.static.gruvbox-light .static-doc a.fn-back    { color: #928374; }
+#terminal.static.gruvbox-light .static-doc a.fnref:hover,
+#terminal.static.gruvbox-light .static-doc a.fn-back:hover { color: #458588; }
+
+#terminal.static.nord          { color: #d8dee9; background-color: #2e3440; }
+#terminal.static.nord .static-doc h1 { color: #81a1c1; }
+#terminal.static.nord .static-doc h2 { color: #b48ead; }
+#terminal.static.nord .static-doc h3 { color: #8fbcbb; }
+#terminal.static.nord .static-doc a.ext:hover  { color: #ebcb8b; }
+#terminal.static.nord .static-doc a.rel:hover  { color: #a3be8c; }
+#terminal.static.nord .static-doc a.fnref,
+#terminal.static.nord .static-doc a.fn-back    { color: #4c566a; }
+#terminal.static.nord .static-doc a.fnref:hover,
+#terminal.static.nord .static-doc a.fn-back:hover { color: #81a1c1; }
+
+#terminal.static.dracula          { color: #f8f8f2; background-color: #282a36; }
+#terminal.static.dracula .static-doc h1 { color: #bd93f9; }
+#terminal.static.dracula .static-doc h2 { color: #ff79c6; }
+#terminal.static.dracula .static-doc h3 { color: #8be9fd; }
+#terminal.static.dracula .static-doc a.ext:hover  { color: #ffffa5; }
+#terminal.static.dracula .static-doc a.rel:hover  { color: #69ff94; }
+#terminal.static.dracula .static-doc a.fnref,
+#terminal.static.dracula .static-doc a.fn-back    { color: #6272a4; }
+#terminal.static.dracula .static-doc a.fnref:hover,
+#terminal.static.dracula .static-doc a.fn-back:hover { color: #bd93f9; }

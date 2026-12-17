@@ -1,8 +1,9 @@
-# static_site — Zero-JS Static Site Builder
+# static_site — Static Site Builder
 
 Renders the markdown sources the WASM app embeds (`src/ui/loader.rs`) into
-plain HTML pages styled by `web/style.css`. No JavaScript: no theme picker,
-no WASM, default (Basic Dark) palette.
+plain HTML pages styled by `web/style.css`. No WASM; includes the same theme
+picker (button + themes, persisted to localStorage) as the WASM app, with
+Basic Dark as the default palette.
 
 Site content lives in this directory: the page manifest (`PAGES` in
 `render.rs`), the embed files (`logo_big.html`, `logo_small.html`,
