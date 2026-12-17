@@ -109,12 +109,17 @@ jobs:
       # Without this, re-runs accumulate duplicate artifacts and deploy-pages fails
       # with "Multiple artifacts named 'github-pages' were unexpectedly found".
       - name: Delete existing github-pages artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          gh api \
-            repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts \
+          set -euo pipefail
+          gh api --paginate \
+            "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
             --jq '.artifacts[] | select(.name=="github-pages") | .id' \
           | while read -r id; do
-              gh api repos/${{ github.repository }}/actions/artifacts/${id} -X DELETE
+              if [ -n "$id" ]; then
+                gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${id}"
+              fi
             done
 
       # Packages the contents of the 'docs' folder (the build output directory
